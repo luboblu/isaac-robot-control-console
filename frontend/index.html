@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>虛擬倉庫機器人控制台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL ROBOT OPERATIONS</p>
+          <h1>虛擬倉庫機器人控制台</h1>
+          <p class="subtitle">先用本機模擬器開發，未來可替換成 Isaac Sim。</p>
+        </div>
+        <div class="connection-pill" id="connection-pill">
+          <span class="connection-dot"></span>
+          <span id="connection-text">連線中</span>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <section class="panel map-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIVE MAP</p>
+              <h2>倉庫地圖</h2>
+            </div>
+            <span class="map-hint">點選地圖設定目的地</span>
+          </div>
+          <div class="warehouse-map" id="warehouse-map" aria-label="倉庫地圖">
+            <div class="map-grid-lines"></div>
+            <div class="zone zone-a">A 區</div>
+            <div class="zone zone-b">B 區</div>
+            <div class="zone zone-c">C 區</div>
+            <div class="obstacle obstacle-1"></div>
+            <div class="obstacle obstacle-2"></div>
+            <div class="obstacle obstacle-3"></div>
+            <div class="dock-station" style="left: 8%; bottom: 13%">
+              <span class="dock-icon">⚡</span>
+              <span>充電站</span>
+            </div>
+            <div class="target-marker hidden" id="target-marker">目的地</div>
+            <div class="robot-marker" id="robot-marker">
+              <span class="robot-pulse"></span>
+              <span class="robot-icon">▰</span>
+              <span class="robot-label">AMR-001</span>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot robot-color"></i>機器人</span>
+            <span><i class="legend-dot target-color"></i>目的地</span>
+            <span><i class="legend-block"></i>障礙物</span>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel status-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">ROBOT STATUS</p>
+                <h2 id="robot-name">Warehouse Rover</h2>
+              </div>
+              <span class="status-badge idle" id="status-badge">閒置</span>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-icon battery-icon">⌁</div>
+              <div class="metric-content">
+                <div class="metric-label-row"><span>電量</span><strong id="battery-value">84%</strong></div>
+                <div class="battery-track"><div class="battery-fill" id="battery-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card"><span>目前位置</span><strong id="position-value">X 18.0 / Y 24.0</strong></div>
+              <div class="stat-card"><span>速度</span><strong id="speed-value">0.0 u/s</strong></div>
+            </div>
+
+            <div class="message-box" id="message-box">等待任務</div>
+          </section>
+
+          <section class="panel command-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">COMMANDS</p>
+                <h2>操作</h2>
+              </div>
+            </div>
+            <div class="command-grid">
+              <button class="command-button primary" data-command="start"><span>▶</span>開始移動</button>
+              <button class="command-button" data-command="stop"><span>■</span>停止</button>
+              <button class="command-button accent" data-command="dock"><span>⚡</span>回充電站</button>
+              <button class="command-button muted" data-command="reset"><span>↻</span>重設</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel activity-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACTIVITY LOG</p>
+              <h2>活動紀錄</h2>
+            </div>
+            <span class="live-label"><span class="live-dot"></span>每秒更新</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>時間</th><th>指令</th><th>結果</th><th>訊息</th></tr></thead>
+              <tbody id="log-body"><tr><td colspan="4" class="empty-state">讀取中…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer-note">本機模式 · API：127.0.0.1:8765 · 模擬器：Mock（已連線）</footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

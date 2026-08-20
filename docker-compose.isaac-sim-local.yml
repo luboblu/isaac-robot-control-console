@@ -1,0 +1,28 @@
+services:
+  isaac-sim:
+    image: j3soon/runai-isaac-lab-ex:3.0.0-beta2.patch1-ros2-jazzy
+    container_name: isaac-lab-ex-local
+    gpus: all
+    environment:
+      ACCEPT_EULA: "Y"
+      PRIVACY_CONSENT: "Y"
+    ports:
+      - "127.0.0.1:16080:6080"
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - ./:/workspace/isaac-robot-control-console
+      - isaac_local_cache:/root/.cache
+      - isaac_local_compute_cache:/root/.nv/ComputeCache
+      - isaac_local_logs:/root/.nvidia-omniverse/logs
+      - isaac_local_config:/root/.nvidia-omniverse/config
+      - isaac_local_data:/root/.local/share/ov/data
+      - isaac_local_pkg:/root/.local/share/ov/pkg
+
+volumes:
+  isaac_local_cache:
+  isaac_local_compute_cache:
+  isaac_local_logs:
+  isaac_local_config:
+  isaac_local_data:
+  isaac_local_pkg:
+
